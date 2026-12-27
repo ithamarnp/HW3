@@ -97,7 +97,7 @@ public class Polynomial {
 	 * @post: this polynomial is not changed
 	 */
 	public Polynomial multiply(double a) {
-		double [] ret = new double [this.getDegree()];
+		double [] ret = new double [this.getDegree()+1];
 		for (int i =0;i<this.getDegree()+1;i++){
 			ret[i] = this.coeis[i] * a;
 		}
@@ -109,7 +109,7 @@ public class Polynomial {
 	 */
 	public double computePolynomial(double x) {
 		double comp = 0;
-		for (int i=0;i<this.getDegree();i++){
+		for (int i=0;i<this.getDegree()+1;i++){
 			comp+= this.coeis[i] * Math.pow(x,i);
 		}
 		return comp;
@@ -123,6 +123,9 @@ public class Polynomial {
 	 * @post: this polynomial is not changed
 	 */
 	public Polynomial getFirstDerivation() {
+		if (this.getDegree() == 0) {
+			return new Polynomial();
+		}
 		double [] ret = new double[this.getDegree()];
 		for (int i=0;i<this.getDegree();i++){
 			ret[i] = this.coeis[i+1] * (i+1);
